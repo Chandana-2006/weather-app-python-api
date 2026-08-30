@@ -10,7 +10,11 @@ def get_weather(city):
     }
 
     try:
-        response = requests.get(BASE_URL, params=params)
+        response = requests.get(
+            BASE_URL,
+            params=params,
+            timeout=10
+        )
 
         if response.status_code == 200:
             return response.json()
@@ -22,7 +26,9 @@ def get_weather(city):
             return {"error": "Invalid API key"}
 
         else:
-            return {"error": "Something went wrong"}
+            return {"error": "Unable to fetch weather data"}
 
     except requests.exceptions.RequestException:
-        return {"error": "Network error"}
+        return {
+            "error": "Network error. Please check your internet connection."
+        }
